@@ -28,9 +28,8 @@ async function main() {
   /** Init our extension */
   extendedSelection.init();
   /** Create a loader for the speckle stream */
-  const urls = await UrlHelper.getResourceUrls(
-    'https://app.speckle.systems/projects/e89b61b65c/models/2a0995f124'
-  );
+  const projectUrl: string = prompt("Enter speckle project URL") || "https://dev.geovision.cloud/projects/7bd307046f/models/bff8c9bbf6"
+  const urls = await UrlHelper.getResourceUrls(projectUrl);
   for (const url of urls) {
     const loader = new SpeckleLoader(viewer.getWorldTree(), url, '');
     /** Load the speckle data */
