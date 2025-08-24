@@ -1,0 +1,41 @@
+import {
+  Viewer,
+  DefaultViewerParams,
+  SpeckleLoader,
+  UrlHelper,
+} from '@speckle/viewer';
+import { CameraController } from '@speckle/viewer';
+import { ExtendedSelection } from './ExtendedSelection';
+
+async function main() {
+  /** Get the HTML container */
+  const container = document.getElementById('renderer') as HTMLElement;
+
+  /** Configure the viewer params */
+  const params = DefaultViewerParams;
+  params.showStats = false;
+  params.verbose = true;
+
+  /** Create Viewer instance */
+  const viewer = new Viewer(container, params);
+  /** Initialise the viewer */
+  await viewer.init();
+
+  /** Add the stock camera controller extension */
+  viewer.createExtension(CameraController);
+  /** Add our extended selection extension */
+  const extendedSelection = viewer.createExtension(ExtendedSelection);
+  /** Init our extension */
+  extendedSelection.init();
+  /** Create a loader for the speckle stream */
+  const urls = await UrlHelper.getResourceUrls(
+    'https://app.speckle.systems/projects/e89b61b65c/models/2a0995f124'
+  );
+  for (const url of urls) {
+    const loader = new SpeckleLoader(viewer.getWorldTree(), url, '');
+    /** Load the speckle data */
+    await viewer.loadObject(loader, true);
+  }
+}
+
+main();
